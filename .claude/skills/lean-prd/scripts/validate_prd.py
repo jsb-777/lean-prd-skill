@@ -374,10 +374,34 @@ BASE_RULES = [
 #             r.fail(f"[team] 07 §1 '{row[0]}' 투입(FTE)에 숫자 없음")
 #     r.ok("[team] FTE 검사 완료")
 
+
+def rule_assignment_registration(prd: Path, r: Report) -> None:
+    """03 MVP 범위에 과제 등록 기능이 포함되어 있는지 검사한다."""
+    t03 = read(prd, "03-solution-and-mvp.md")
+    mvp = section(t03, "## 3. MVP 범위 (In / Out)")
+
+    if "과제 등록" not in mvp:
+        r.fail("[assignment] MVP 범위에 과제 등록 기능이 없음")
+    else:
+        r.ok("[assignment] 과제 등록 기능 확인")
+
+
+def rule_deadline_notification(prd: Path, r: Report) -> None:
+    """04 기능 요구사항에 마감일 알림 기능이 포함되어 있는지 검사한다."""
+    t04 = read(prd, "04-requirements.md")
+    requirements = section(t04, "## 2. 기능 요구사항")
+
+    if "마감일 알림" not in requirements:
+        r.fail("[notification] 기능 요구사항에 마감일 알림이 없음")
+    else:
+        r.ok("[notification] 마감일 알림 기능 확인")
+
+
 CUSTOM_RULES: list = [
-    # rule_events_match,
-    # rule_team_fte,
+    rule_assignment_registration,
+    rule_deadline_notification,
 ]
+
 
 # ---------------------------------------------------------------------------
 
